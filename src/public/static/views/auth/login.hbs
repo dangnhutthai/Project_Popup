@@ -1,0 +1,87 @@
+<div class="position-fixed nav-sidebar">
+
+  <a type="button" href="/" class="btn-account ms-4"><i class="fa-solid fa-home"></i></a>
+</div>
+
+<div class="container-fluid">
+  <div class="section-auth">
+
+    <h1 class="title-account">Đăng nhập</h1>
+    <form method="POST" name="signin-form">
+      <div class="d-flex flex-column">
+
+        <input type="email" id="email-input" name="email" placeholder="Email" required>
+
+
+        <input type="password" id="password-input" name="password" placeholder="Mật khẩu" required>
+
+        <div class="d-flex flex-column align-items-center">
+
+          <button id="submit-btn-auth" type="submit" class="btn-account m-0 mt-1">Đăng nhập</button>
+
+        </div>
+
+
+      </div>
+      <div class="text-center mt-2">
+        Bạn chưa có tài khoản? <a href="register" class="link-nut text-decoration-none">Đăng ký</a>
+      </div>
+    </form>
+    <ul>
+    </ul>
+  </div>
+</div>
+
+
+<div class="modal fade" id="modal-errors" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <div class="modal-body">
+        <img class="img-check" src="/static/img/x.png" alt="">
+
+        <div class="text-errors text-modal-success text-center"></div>
+      </div>
+      <div class="d-flex justify-content-center mb-3">
+
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const signinForm = document.forms['signin-form'];
+  const textErrors = document.querySelector('.text-errors');
+  signinForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    //reset errors
+    textErrors.textContent = '';
+    const email = signinForm.email.value;
+    const password = signinForm.password.value;
+
+    try {
+      const res = await fetch('login', {
+        method: 'POST',
+        body: JSON.stringify({
+          email,
+          password
+        }),
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+      const data = await res.json();
+      if (data.errors) {
+        textErrors.textContent = data.errors;
+        $('#modal-errors').modal('show');
+      }
+      if (data.user) {
+          location.assign('/');
+      }
+    } catch (err) {
+      console.log(err);
+    }
+  })
+
+</script>

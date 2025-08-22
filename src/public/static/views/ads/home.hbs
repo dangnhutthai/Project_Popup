@@ -1,0 +1,57 @@
+<div class="container-fluid-schedule">
+    <div class="row justify-content-center">
+        <div class="row justify-content-center">
+
+            <div class="col-9 p-0">
+
+                <h1 class="title">Quảng cáo nổi</h1>
+            </div>
+        </div>
+        <div class="col-3 p-0">
+            <div class="list-ads mt-3 text-center">
+
+                <a type="button" href="../../ads/show-list/{{id}}" class="btn-save text-decoration-none p-2">Xem danh
+                    sách
+                    popup
+                    của bạn</a>
+
+
+                <button type="button" class="btn-save text-decoration-none p-2 mt-3" id="creatNew"
+                    data-bs-toggle="modal" data-bs-target="#createModal">Tạo mới <i
+                        class="fa-solid fa-plus"></i></button>
+
+            </div>
+        </div>
+    </div>
+
+    {{!-- modal --}}
+    <div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Tạo mới popup</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="../../ads/create/{{id}}" method="POST">
+
+                        <span class="fw-bold mb-2" id="">Vui lòng nhập tên popup</span>
+                        <div class="input-group mb-2">
+                            <input type="text" name="title" class="form-control w-25" aria-label="" aria-describedby=""
+                                required>
+                        </div>
+
+
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submitt" class="btn btn-primary">Xác nhận</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

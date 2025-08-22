@@ -1,0 +1,134 @@
+<div class="position-fixed nav-sidebar">
+
+    <a type="button" href="/" class="btn-account ms-4"><i class="fa-solid fa-home"></i></a>
+</div>
+
+<div class="container-fluid">
+    <div class="section-auth">
+        <h1 class="title-account">Đăng ký</h1>
+        <form name="register-form">
+
+            <input type="text" id="name" name="name" placeholder="Tên người dùng" required>
+            <div class="error-name text-danger error-text"></div>
+
+
+
+            <input type="email" id="email-input" name="email" placeholder="Email" required>
+            <div class="error-email text-danger error-text"></div>
+
+
+            <input type="password" id="password-input" name="password" placeholder="Mật khẩu" required>
+            <div class="error-password text-danger error-text"></div>
+
+            <div class="d-flex flex-column align-items-center">
+
+                <button id="submit-btn-auth" type="submit" class="btn-account m-0 mt-1">Đăng ký</button>
+
+
+
+            </div>
+            <div class="text-center mt-2">
+                Đã có tài khoản? <a href="login" class="link-nut text-decoration-none">Đăng nhập</a>
+            </div>
+        </form>
+        <ul>
+        </ul>
+    </div>
+</div>
+
+<div class="modal fade " id="modal-success" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-body">
+                <img class="img-check" src="/static/img/check-icone.png" alt="">
+
+                <div class="text-modal-success text-center"></div>
+            </div>
+            <div class="d-flex justify-content-center mb-3">
+
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+<script>
+
+    const signupForm = document.forms['register-form'];
+    const username = document.getElementById('name');
+    const email_input = document.querySelector('#email-input');
+    const password_input = document.querySelector('#password-input');
+    const errorname = document.querySelector('.error-name');
+    const erroremail = document.querySelector('.error-email');
+    const errorpassword = document.querySelector('.error-password');
+    const textSuccess = document.querySelector('.text-modal-success');
+
+
+    signupForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        //reset errors
+        errorname.textContent = '';
+        erroremail.textContent = '';
+        errorpassword.textContent = '';
+
+        const email = signupForm.email.value;
+        const password = signupForm.password.value;
+        const name = signupForm.name.value;
+
+        try {
+            const res = await fetch('register', {
+                method: 'POST',
+                body: JSON.stringify({ name, email, password }),
+                headers: { 'Content-Type': 'application/json' }
+            });
+
+            const data = await res.json();
+
+
+            if (data.errors) {
+                errorname.textContent = data.errors.username;
+                erroremail.textContent = data.errors.email;
+                errorpassword.textContent = data.errors.password;
+
+                if (errorname.textContent != '') {
+                    username.classList.add('border-danger');
+                    username.classList.remove('border-success');
+                } else {
+                    username.classList.add('border-success');
+                    username.classList.remove('border-danger');
+
+                }
+
+                if (erroremail.textContent != '') {
+                    email_input.classList.add('border-danger');
+                    email_input.classList.remove('border-success');
+                } else {
+                    email_input.classList.add('border-success');
+                    email_input.classList.remove('border-danger');
+
+                }
+
+                if (errorpassword.textContent != '') {
+                    password_input.classList.add('border-danger');
+                    password_input.classList.remove('border-success');
+                } else {
+                    password_input.classList.add('border-success');
+                    password_input.classList.remove('border-danger');
+
+                }
+            }
+
+            if (data.success) {
+                textSuccess.textContent = data.success;
+                $('#modal-success').modal('show');
+            }
+        } catch (err) {
+            console.log(err);
+        }
+    })
+</script>

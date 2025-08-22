@@ -1,0 +1,97 @@
+<div class="container-fluid-schedule">
+    <div class="row justify-content-center">
+        <div class="row justify-content-center">
+
+            <div class="col-9 p-0">
+
+
+                <h1 class="title"><span class="float-start ms-3">
+                        <a href="../home" class="text-decoration-none">
+                            <i class="fa-solid fa-less-than fs-4 icon-hover" data-bs-toggle="tooltip"
+                                data-bs-placement="top" title="Trở lại" style="color: #ffffff;"></i>
+                            </i>
+                        </a>
+                    </span>
+                    Danh sách popup của bạn</h1>
+            </div>
+        </div>
+        <div class="col-9    p-0">
+            <div class="list-ads mt-3 text-center">
+                <div class="cell-popup">
+
+                    <table class="table table-hover text-center">
+                        {{#if row}}
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Tên popup</th>
+                                <th scope="col">Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            {{#each row}}
+                            <tr>
+                                <th scope="row">{{idpopup}}</th>
+                                <td>{{this.title}}</td>
+                                <td><a type="button" href="../../ads/edit/{{idpopup}}"
+                                        class="btn-warning rounded text-decoration-none p-2" id="creatNew">Chỉnh sửa <i
+                                            class="fa-solid fa-pen-to-square"></i></a>
+                                    <a type="button" href="../../ads/delete/{{idpopup}}"
+                                        class="btn-danger rounded text-decoration-none p-2" id="creatNew">Xóa <i
+                                            class="fa-solid fa-trash"></i></a>
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+                        {{/each}}
+                        {{else}}
+                        <p class="fs-4 my-3">Danh sách hiện đang trống</p>
+                        <div class="my-3">
+
+                            <i class="fa-solid fa-hourglass fs-1" style="color: #595993;"></i>
+                        </div>
+                        <a data-bs-toggle="modal" data-bs-target="#createModal2" class="text-decoration-none fs-5">Tạo popup mới</a>
+                        {{/if}}
+                    </table>
+
+
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    {{!-- modal --}}
+    <div class="modal fade" id="createModal2" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Tạo mới popup</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form action="../../ads/create/{{id}}" method="POST">
+
+                        <span class="fw-bold mb-2" id="">Vui lòng nhập tên popup</span>
+                        <div class="input-group mb-2">
+                            <input type="text" name="title" class="form-control w-25" aria-label="" aria-describedby=""
+                                required>
+                        </div>
+
+
+
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="submitt" class="btn btn-primary">Xác nhận</button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>

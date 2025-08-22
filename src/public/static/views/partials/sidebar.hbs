@@ -1,0 +1,74 @@
+<div class="position-fixed nav-sidebar">
+    <button class="btn btn-offcanvas" data-bs-toggle="offcanvas" data-bs-target="#offcanvasScrolling"
+        aria-controls="offcanvasScrolling">
+        <i class="fa-first fa-solid fa-less-than fa-flip-horizontal"></i>
+        <i class="fa-solid fa-less-than fa-flip-horizontal"></i></button>
+    {{#if username}} {{else}}
+    <a type="button" href="/auth/login" class="btn-account"><i class="fa-solid fa-user"></i></a>
+    {{/if}}
+</div>
+<div class="d-flex flex-column flex-shrink-0 p-3 text-white offcanvas offcanvas-start" data-bs-scroll="true"
+    data-bs-backdrop="false" tabindex="-1" id="offcanvasScrolling" aria-labelledby="offcanvasScrollingLabel"
+    style="width: 280px;">
+    <div class="d-flex justify-content-center align-items-center">
+
+        <a href="/" class="d-flex align-items-centern mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
+
+            <span class="fs-4">Popup</span>
+
+        </a>
+        <button type="button" class="btn-offcanvas-2 mb-2" data-bs-dismiss="offcanvas"><i
+                class="fa-solid fa-less-than"></i><i class="fa-first fa-solid fa-less-than"></i></button>
+    </div>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item">
+            <a href="/" id="home-page" class="nav-link text-white active">
+                Trang chủ
+            </a>
+        </li>
+        <li>
+            <div class="dropdown-toggle nav-link text-white" id="menu-schedule"
+                data-bs-toggle="dropdown" aria-expanded="false">
+                Lịch khai giảng
+            </div>
+
+            <ul class="dropdown-menu" aria-labelledby="menu-schedule">
+                <li><a class="dropdown-item" href="../../popup/aptech-schedule">Lịch Aptech</a></li>
+                <li><a class="dropdown-item" href="../../popup/steam-schedule">Lịch Steam</a></li>
+                <li><a class="dropdown-item" href="../../popup/arena-schedule">Lịch Arena</a></li>
+                <li><a class="dropdown-item" href="../../popup/acnpro-schedule">Lịch Acn Pro</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="../popup/schedule">Lịch chung</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="../../ads/home" id="ads-page" class="nav-link text-white">
+                Quảng cáo nổi
+            </a>
+        </li>
+    </ul>
+
+    <hr>
+    {{#if username}}
+    <div class="dropdown">
+        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle" id="dropdownUser1"
+            data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="/static/img/noavatar.jpg" alt="" width="32" height="32" class="rounded-circle me-2">
+
+            <strong>{{username}}</strong>
+
+        </a>
+        <ul class="dropdown-menu dropdown-menu-dark text-small shadow" aria-labelledby="dropdownUser1">
+            <li><a class="dropdown-item" href="#">Cài đặt</a></li>
+            <li><a class="dropdown-item" href="#">Hồ sơ</a></li>
+            <li>
+                <hr class="dropdown-divider">
+            </li>
+            <li><a class="dropdown-item" href="../../../auth/logout">Đăng xuất</a></li>
+        </ul>
+    </div>
+    {{else}}
+    <a href="auth/login" class="text-decoration-none text-white">Đăng nhập</a>
+    {{/if}}
+</div>

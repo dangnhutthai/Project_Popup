@@ -1,0 +1,538 @@
+<div class="container-fluid-scroll">
+    <div class="row row-ads justify-content-center">
+        <div class="row justify-content-center">
+
+            <div class="col p-0">
+
+                <h1 class="title">Tạo quảng cáo nổi</h1>
+            </div>
+
+            {{#if idpopup}}
+            <form action="../../data/upload/{{id}}?idpopup={{idpopup}}" method="POST" enctype="multipart/form-data">
+
+                {{else}}
+                <form action="../../data/upload/{{id}}?idpopup=" method="POST" enctype="multipart/form-data">
+
+                    {{/if}}
+
+        </div>
+        {{#if row}}
+        {{#each row}}
+        <div class="col-6 p-0">
+            <div class="list-ads">
+                <div class="cell-popup">
+                    <div class="text-center d-flex flex-column justify-content-center align-items-center">
+
+                        <div class="d-flex w-100 ms-5 align-items-center">
+                            <p class="fw-bold pt-2 me-2 mt-2">
+                                Tên popup:
+                            </p>
+                            <input class="form-control w-50 mt-2" type="text" name="title" id="ads-name"
+                                placeholder="Nhập tên popup" value="{{this.title}}">
+                            <button type="submit" class="btn btn-outline-primary ms-3 mt-2">Lưu lại</button>
+                            <a href="../../ads/review/{{this.idadspopup}}" type="button"
+                                class="btn btn-outline-primary ms-2 mt-2">Xem trước</a>
+                        </div>
+                        <div>
+                            <h4 id="text">Văn bản trên</h4>
+                            <textarea name="textTop" id="editor">{{{this.textTop}}}</textarea>
+                            <h4>Chèn hình ảnh</h4>
+                            <div class="input-group my-3 d-flex flex-column justify-content-center align-items-center">
+                                <div class=" ">
+                                    {{#if (isNotEmpty this.image) }}
+                                    <img src="../../static/img/uploads/{{this.image}}" alt="" class="w-25">
+                                    {{/if}}
+                                    <input type="file" name="image" class="form-control">
+                                </div>
+
+                            </div>
+                            <h4>Văn bản dưới</h4>
+                            <textarea name="textBottom" id="editor2">{{{this.textBottom}}}</textarea>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="cell-popup p-0">
+                <div class="accordion accordion-flush mb-5" id="accordionFlushExample">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseOne" aria-expanded="false"
+                                aria-controls="flush-collapseOne">
+                                Vị trí Popup
+                            </button>
+                        </h2>
+                        <div id="flush-collapseOne" class="accordion-collapse collapse"
+                            aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center align-items-center">
+
+                                <select class="form-select mb-3 w-50 mt-1" name="position"
+                                    aria-label="Default select example">
+                                    <option value="{{this.position}}" selected>{{this.position}}</option>
+                                    <option value="Top Right">Top Right</option>
+                                    <option value="Top Bar">Top Bar</option>
+                                    <option value="Top Left">Top Left</option>
+                                    <option value="Center">Center</option>
+                                    <option value="Bottom Right">Bottom Right</option>
+                                    <option value="Bottom Bar">Bottom Bar</option>
+                                    <option value="Bottom Left">Bottom Left</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseTwo" aria-expanded="false"
+                                aria-controls="flush-collapseTwo">
+                                Màu nền
+                            </button>
+
+                        </h2>
+                        <div id="flush-collapseTwo" class="accordion-collapse collapse "
+                            aria-labelledby="flush-collapseTwo" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center align-items-center">
+
+                                <input class="my-2" type="color" id="color-picker-theme" name="background"
+                                    value="{{this.background}}">
+                                <div class="input-group mb-3 my-2 w-50">
+                                    <div class="d-flex align-items-center justify-content-center">
+
+                                        <p class="ms-3 fw-bold w-100 mt-2 m-0 text-center">Độ trong suốt:</p>
+                                        <input type="number" class="form-control mt-2" name="transparent"
+                                            placeholder="Độ trong" aria-label="Recipient's username" min="0.1" max="1.0"
+                                            step="0.1" value="{{this.transparent}}" aria-describedby="basic-addon2">
+                                        <span class="input-group-text mt-2" id="basic-addon2">px</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseThree" aria-expanded="false"
+                                aria-controls="flush-collapseThree">
+                                Khung Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseThree" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" class="form-control" value="{{this.border}}" name="border"
+                                        placeholder="Độ dày khung" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+
+                                    <div class="ms-3 d-flex align-items-center me-1 mt-1">
+
+                                        <p class="mt-2 fw-blold me-2">Màu khung:</p>
+                                        <input class="my-2" value="{{this.bordercolor}}" type="color"
+                                            id="color-picker-theme" name="bordercolor" value="#ffffff">
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingSix">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseSix" aria-expanded="false"
+                                aria-controls="flush-collapseSix">
+                                Bo góc khung Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseSix" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingSix" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" class="form-control" value="{{this.radius}}" name="radius"
+                                        placeholder="Độ bo góc khung" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseFour" aria-expanded="false"
+                                aria-controls="flush-collapseFour">
+                                Kích thước Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseFour" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingFour" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" value="{{this.size}}" class="form-control " name="size"
+                                        placeholder="Kích thước" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{#if this.image}}
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingSeven">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseSeven" aria-expanded="false"
+                                aria-controls="flush-collapseSeven">
+                                Kích thước hình
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseSeven" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingSeven" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-75 d-flex">
+                                    <p class="fw-bold mt-2 me-2">Chiều dọc: </p>
+                                    <input type="text" value="{{this.height}}" class="form-control " name="height"
+                                        placeholder="Kích thước" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                    <p class="fw-bold mt-2 mx-2">Chiều ngang: </p>
+                                    <input type="text" value="{{this.width}}" class="form-control " name="width"
+                                        placeholder="Kích thước" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{/if}}
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingFive">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseFive" aria-expanded="false"
+                                aria-controls="flush-collapseFive">
+                                Độ trễ hiển thị Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseFive" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingFive" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" value="{{this.delay}}" class="form-control" name="delay"
+                                        placeholder="Độ trễ (1000ms = 1s)" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="code-embed">
+                <div class="head-side">
+
+                    Mã nhúng<button data-bs-toggle="modal" data-bs-target="#exampleModal" class="copy-button"
+                        onclick="copyText()"><i class="fa-regular fa-clipboard"></i></button>
+                </div>
+                <div>
+                    <textarea id="embed-code" class="w-100" rows="6" readonly>
+<script type="text/javascript">
+    (function () {
+        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = '{{this.ip}}:{{this.port}}/ads-popup?ads={{this.idadspopup}}';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
+    })();
+</script>
+                        </textarea>
+
+                </div>
+            </div>
+        </div>
+        {{/each}}
+
+        {{else}}
+
+
+        <div class="col-6 p-0">
+            <div class="list-ads">
+                <div class="cell-popup">
+                    <div class="text-center d-flex flex-column justify-content-center align-items-center">
+                        <div class="d-flex w-100 ms-5 align-items-center">
+                            <p class="fw-bold pt-2 me-2 mt-2">
+                                Tên popup:
+                            </p>
+                            <input class="form-control w-50 mt-2" type="text" name="title" id="ads-name"
+                                placeholder="Nhập tên popup" value="{{title}}" required>
+                            <button type="submit" class="btn btn-outline-primary ms-3 mt-2">Lưu lại</button>
+                            <a href="../../ads/review/{{this.idadspopup}}" type="button"
+                                class="btn btn-outline-primary ms-2 mt-2">Xem trước</a>
+                        </div>
+                        <div>
+
+                            <h4 id="text">Văn bản trên</h4>
+
+
+                            <textarea name="textTop" id="editor"></textarea>
+                            <h4>Chèn hình ảnh</h4>
+                            <div class="input-group my-3">
+                                <input type="file" name="image" class="form-control" id="inputGroupFile01">
+
+                            </div>
+                            <h4>Văn bản dưới</h4>
+                            <textarea name="textBottom" id="editor2"></textarea>
+                        </div>
+
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6">
+            <div class="cell-popup p-0">
+                <div class="accordion accordion-flush mb-5" id="accordionFlushExample">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingOne">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseOne" aria-expanded="false"
+                                aria-controls="flush-collapseOne">
+                                Vị trí Popup
+                            </button>
+                        </h2>
+                        <div id="flush-collapseOne" class="accordion-collapse collapse"
+                            aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center align-items-center">
+
+                                <select class="form-select mb-3 w-50 mt-1" name="position"
+                                    aria-label="Default select example">
+                                    <option value="Center" selected>Center</option>
+                                    <option value="Top Right">Top Right</option>
+                                    <option value="Top Bar">Top Bar</option>
+                                    <option value="Top Left">Top Left</option>
+                                    <option value="Center">Center</option>
+                                    <option value="Bottom Right">Bottom Right</option>
+                                    <option value="Bottom Bar<">Bottom Bar</option>
+                                    <option value="Bottom Left">Bottom Left</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingTwo">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseTwo" aria-expanded="false"
+                                aria-controls="flush-collapseTwo">
+                                Màu nền
+                            </button>
+
+                        </h2>
+                        <div id="flush-collapseTwo" class="accordion-collapse collapse "
+                            aria-labelledby="flush-collapseTwo" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center align-items-center">
+
+                                <input class="my-2" type="color" id="color-picker-theme" name="background"
+                                    value="#ffffff">
+                                <div class="input-group mb-3 my-2 w-50">
+                                    <div class="d-flex align-items-center justify-content-center">
+
+                                        <p class="ms-3 fw-bold w-100 mt-2 m-0 text-center">Độ trong suốt:</p>
+                                        <input type="number" class="form-control mt-2" name="transparent"
+                                            placeholder="Độ trong" aria-label="Recipient's username" min="0.1" max="1.0"
+                                            step="0.1" value="1" aria-describedby="basic-addon2">
+                                        <span class="input-group-text mt-2" id="basic-addon2">px</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingThree">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseThree" aria-expanded="false"
+                                aria-controls="flush-collapseThree">
+                                Khung Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseThree" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingThree" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" value="0" class="form-control " name="border"
+                                        placeholder="Độ dày khung" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                    <div class="ms-3 d-flex align-items-center me-1 mt-1">
+
+                                        <p class="mt-2 fw-blold me-2">Màu khung:</p>
+                                        <input class="my-2" value="#000000" type="color" id="color-picker-theme"
+                                            name="bordercolor" value="#ffffff">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingSix">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseSix" aria-expanded="false"
+                                aria-controls="flush-collapseSix">
+                                Bo góc khung Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseSix" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingSix" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" value="0" class="form-control " name="radius"
+                                        placeholder="Độ bo góc khung" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingSeven">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseSeven" aria-expanded="false"
+                                aria-controls="flush-collapseSeven">
+                                Kích thước hình
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseSeven" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingSeven" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-75 d-flex">
+                                    <p class="fw-bold mt-2 me-2">Chiều dọc: </p>
+                                    <input type="text" value="300" class="form-control " name="height"
+                                        placeholder="Kích thước" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                    <p class="fw-bold mt-2 me-2">Chiều ngang: </p>
+                                    <input type="text" value="250" class="form-control " name="width"
+                                        placeholder="Kích thước" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingFour">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#flush-collapseFour" aria-expanded="false"
+                                aria-controls="flush-collapseFour">
+                                Kích thước Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseFour" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingFour" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" value="650" class="form-control " name="size"
+                                        placeholder="Kích thước" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">px</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="flush-headingFive">
+                            <button class="accordion-button collapsed" value="3000" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#flush-collapseFive" aria-expanded="false"
+                                aria-controls="flush-collapseFive">
+                                Độ trễ hiển thị Popup
+                            </button>
+
+
+                        </h2>
+                        <div id="flush-collapseFive" class="accordion-collapse collapse "
+                            aria-labelledby="flush-headingFive" data-bs-parent="#accordionFlushExample">
+                            <div class="d-flex justify-content-center">
+
+                                <div class="input-group mb-3 my-2 w-50 ">
+                                    <input type="text" class="form-control" name="delay"
+                                        placeholder="Độ trễ (1000ms = 1s)" aria-label="Recipient's username"
+                                        aria-describedby="basic-addon2">
+                                    <span class="input-group-text" id="basic-addon2">ms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="code-embed">
+                <div class="head-side">
+
+                    Mã nhúng<button class="copy-button" onclick="copyText()"><i
+                            class="fa-regular fa-clipboard"></i></button>
+                </div>
+                <div>
+                    <textarea id="embed-code" class="w-100" rows="6" readonly>
+<script type="text/javascript">
+    (function () {
+        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = '{{ip}}:{{port}}/ads-popup?ads={{idpopup}}';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
+    })();
+</script>
+                        </textarea>
+
+                </div>
+            </div>
+        </div>
+        </form>
+
+        {{/if}}
+
+    </div>
+</div>
+
+<script>
+
+    CKEDITOR.replace('editor');
+    CKEDITOR.replace('editor2');
+</script>
